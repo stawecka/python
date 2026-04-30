@@ -1,0 +1,771 @@
+"""
+Python, część 1
+Wymagania zaliczenia
+Środowisko online:
+Python: https://www.online-python.com/
+
+https://www.tutorialspoint.com/python/
+---------------------------------------------------------------------------------------------------
+1.Elementy języka
+a)
+print("Hello, world")
+x = 10
+print("wartość x to", x)    
+print('napis "w cudzyslowie"', 5, 3.1415)
+print(f"wartość x: {x}")    # f"" -> string formatowany
+
+x = input("Podaj x:")
+print("Podano:",  x)
+x = float(input("Podaj liczbę zmiennoprzecinkową:"))
+print("Podano:",  x)
+
+b)
+i = 0
+while i < 5:
+    print(i)   # wcięcia mają znaczenie, definiują bloki
+    i += 1
+    
+print()
+# liczby od 0 do 4
+for i in range(5):
+    print(i)
+
+print()
+# liczby od 10 do 12
+for i in range(10, 13):
+    print(i)
+
+c)
+x = 3
+napis = "Ala"
+napis = napis + " ma"
+napis += " kota i " + str(x) + " psy"   # trzeba rzutować
+print(napis)
+print("długość:", len(napis))
+d)
+tup = (1, 3.14, "pies")     # krotka (tuple) - niemodyfikowalna
+print(tup, len(tup))
+# tup[0] = 0
+print(tup[0], tup[1], tup[2])
+
+l = ["kot", 13, 3.455]      # lista (list)
+l[1] = 14
+print(l, len(l))
+print(l[0])
+l.append("4 wartość")
+print("lista:", l)
+print(l[1:3], " - slice [1,3)")  
+print(l[:2], " - od początku do 2 (ale bez 2)")
+print(l[2:], " - od 2 do końca")   
+print(l[-3:], " - od trzeciego od końca do końca")
+print(l[::2], " - od początku do końca, z krokiem 2")
+print(l[::-1], " - z krokiem -1, w praktyce odwraca listę")
+for element in l:
+    print(element)
+
+magazyn = {"jabłko": 10, "banan": 5, "gruszka": 7} # słownik/mapa (dict)
+print("bananów w magazynie:", magazyn["banan"])
+magazyn["banan"] += 3
+print("bananów w magazynie:", magazyn["banan"])
+if "ananas" not in magazyn:
+    magazyn["ananas"] = 0
+print(magazyn.keys())
+print(magazyn.values())
+for k in magazyn:
+    print(k)
+for v in magazyn.values():
+    print(v)
+for (k, v) in magazyn.items():
+    print(f"{k}: {v}")
+
+2.Funkcje
+a)
+def przywitaj():
+    print("Cześć!") 
+
+# bez typu zwracanego i typów argumentów
+def dodaj(a, b):
+    return a + b
+  
+przywitaj()
+print(dodaj(3, 4))
+print(dodaj(3.14, 4))
+print(dodaj("taki", " napis"))
+
+b) zapisywanie funkcji do zmiennych i wyrażenia lambda
+kwadrat = lambda x: x * x
+print(kwadrat(5))  # 25
+3. Zadania
+Zadanie 1
+Napisz program rozwiązujący równanie kwadratowe ax2 + bx + c = 0.
+Zadanie 2
+Napisz funkcję licząca silnię z podanej liczby. Przetestuj ją.
+Zadanie 3
+Napisz dzienniczek ucznia. W programie przechowuj dane o ocenach studenta z kilku różnych przedmiotów. Program ma umożliwiać dodanie oceny z danego przedmiotu do dzienniczka, wyświetlenie ocen z wybranego przedmiotu oraz obliczenie średniej ocen z podanego przedmiotu.
+Rozważ użycie słownika/mapy i listy. 
+Zadanie 4
+Napisz funkcję checkPalindrom(txt), która zwróci true / false w zależności od tego, czy przekazane słowo jest palindromem.
+Zadanie 5
+Wykorzystaj funkcję randint(start, stop) z modułu random do wygenerowania 20-elementowej tablicy liczb z zakresu [10, 20]. Posortuj tą tablicę, a następnie wypisz sumę oraz średnią wszystkich liczb z tej tablicy. Możesz skorzystać z konstrukcji zwanej listą składaną (ang. list comprehension). Przykład takiej konstrukcji:
+kwadraty = [x**2 for x in range(1, 6)]
+Do sortowania możesz użyć metody sort() dostępnej dla list.
+Zadanie 6
+Jako poszukiwacz przygód, doszedłeś do tajemniczej komnaty, na ścianie której znajduje się tajemniczy zapis:
+arr = [
+	[ 66,  97, 114, 100,   4,   2, 110,  11,   1,   6,  20, ],
+	[ 99,   3,  10, 122,  76, 101, 111,   3,  32, 100,   0, ],
+	[  6,  22,   1, 111,  32,  10, 110,   7,  97,  97,  67, ],
+	[ 60,  97, 116,  32, 100,  23,  97, 114, 100,  32,  34, ],
+	[  2, 106,  15,   6, 111,  56,  80,  20,  10,  86,  10, ],
+	[ 20, 110,  121, 32, 107,  55,  50,  99, 110, 105,   8, ],
+	[ 12,   9,  22, 102,  66, 100,  12, 105,  50,  76, 110, ],
+	[ 42,  81, 123,  92,  26,  98,  20,   1,  20,  11,  10, ],
+]
+W starych notatkach znajdujesz tylko krótki ciąg, który ponoć wskazuje kierunek poruszania się po powyższym zapisie.
+encoding = "rrrdddllddrrruuuurrddrruurddddlld"
+Twoim zadaniem jest zdekodować ukrytą informację. Dekodowanie rozpoczynasz w lewym górnym rogu, a następnie powinieneś się poruszać zgodnie z literami, gdzie r oznacza prawo, d dół, l lewo, a u górę.
+Po pobraniu kodów z odpowiednich miejsc zamień je na litery za pomocą rzutowania chr(x). Wynikiem powinno być wypisane w konsoli hasło.
+"""
+# Zadanie 1
+import math
+
+a = float(input("Podaj a: "))
+b = float(input("Podaj b: "))
+c = float(input("Podaj c: "))
+
+delta = b*b - 4*a*c
+
+if delta > 0:
+    x1 = (-b - math.sqrt(delta)) / (2*a)
+    x2 = (-b + math.sqrt(delta)) / (2*a)
+    print("Dwa rozwiązania:", x1, x2)
+elif delta == 0:
+    x = -b / (2*a)
+    print("Jedno rozwiązanie:", x)
+else:
+    print("Brak rozwiązań rzeczywistych")
+
+# Zadanie 2
+def silnia(n):
+    wynik = 1
+    for i in range(1, n + 1):
+        wynik *= i
+    return wynik
+
+print(silnia(5))
+print(silnia(0))
+
+# Zadanie 3
+dzienniczek = {}
+
+while True:
+    print("\n1. Dodaj ocenę")
+    print("2. Wyświetl oceny")
+    print("3. Oblicz średnią")
+    print("4. Koniec")
+
+    wybor = input("Wybierz opcję: ")
+
+    if wybor == "1":
+        przedmiot = input("Podaj przedmiot: ")
+        ocena = float(input("Podaj ocenę: "))
+
+        if przedmiot not in dzienniczek:
+            dzienniczek[przedmiot] = []
+
+        dzienniczek[przedmiot].append(ocena)
+
+    elif wybor == "2":
+        przedmiot = input("Podaj przedmiot: ")
+        if przedmiot in dzienniczek:
+            print("Oceny:", dzienniczek[przedmiot])
+        else:
+            print("Brak takiego przedmiotu")
+
+    elif wybor == "3":
+        przedmiot = input("Podaj przedmiot: ")
+        if przedmiot in dzienniczek and len(dzienniczek[przedmiot]) > 0:
+            srednia = sum(dzienniczek[przedmiot]) / len(dzienniczek[przedmiot])
+            print("Średnia:", srednia)
+        else:
+            print("Brak ocen")
+
+    elif wybor == "4":
+        break
+
+# Zadanie 4
+def checkPalindrom(txt):
+    return txt == txt[::-1]
+
+print(checkPalindrom("kajak"))
+print(checkPalindrom("kot"))
+
+# Zadanie 5
+from random import randint
+
+tablica = [randint(10, 20) for i in range(20)]
+
+print("Przed sortowaniem:", tablica)
+
+tablica.sort()
+
+print("Po sortowaniu:", tablica)
+print("Suma:", sum(tablica))
+print("Średnia:", sum(tablica) / len(tablica))
+
+# Zadanie 6
+arr = [
+    [66, 97, 114, 100, 4, 2, 110, 11, 1, 6, 20],
+    [99, 3, 10, 122, 76, 101, 111, 3, 32, 100, 0],
+    [6, 22, 1, 111, 32, 10, 110, 7, 97, 97, 67],
+    [60, 97, 116, 32, 100, 23, 97, 114, 100, 32, 34],
+    [2, 106, 15, 6, 111, 56, 80, 20, 10, 86, 10],
+    [20, 110, 121, 32, 107, 55, 50, 99, 110, 105, 8],
+    [12, 9, 22, 102, 66, 100, 12, 105, 50, 76, 110],
+    [42, 81, 123, 92, 26, 98, 20, 1, 20, 11, 10],
+]
+
+encoding = "rrrdddllddrrruuuurrddrruurddddlld"
+
+wiersz = 0
+kolumna = 0
+
+haslo = chr(arr[wiersz][kolumna])
+
+for znak in encoding:
+    if znak == "r":
+        kolumna += 1
+    elif znak == "l":
+        kolumna -= 1
+    elif znak == "d":
+        wiersz += 1
+    elif znak == "u":
+        wiersz -= 1
+
+    haslo += chr(arr[wiersz][kolumna])
+
+print(haslo)
+
+"""
+Python, część 2
+Wymagania zaliczenia
+Środowisko online:
+Python: https://www.online-python.com/
+
+https://www.tutorialspoint.com/python/
+---------------------------------------------------------------------------------------------------
+Klasa
+
+class Postac:
+    # konstruktor
+    def __init__(self, imie):
+        self.imie = imie    # pola tworzone w konstruktorze
+    
+    def przedstaw_sie(self):
+        print(self.imie)
+        
+hero = Postac("Maćko z Bogdańca")
+hero.przedstaw_sie()
+Dziedziczenie
+
+class Wojownik(Postac):
+    def __init__(self, imie):
+        super().__init__(imie)
+        self.sila = 10
+    
+    def przedstaw_sie(self):
+        super().przedstaw_sie()
+        print(f"Wojownik, siła: {self.sila}")
+
+class Mag(Postac):
+    def __init__(self, imie):
+        super().__init__(imie)
+        self.mana = 100
+        
+    def przedstaw_sie(self):
+        super().przedstaw_sie()
+        print(f"Mag, mana: {self.mana}")
+        
+hero = Mag("Merlin")
+hero.przedstaw_sie()
+
+Wielokrotne dziedziczenie
+
+class WojownikMag(Wojownik, Mag):
+    def __init__(self, imie):
+        super().__init__(imie)  # Tylko jedno wywołanie super()
+    
+    def przedstaw_sie(self):
+        super().przedstaw_sie()
+        print("Wyszkolę cię w jeden księżyc")
+        
+print(WojownikMag.__mro__)  # MRO -- Method Resoultion Order
+hero = WojownikMag("Stachu Jones")
+hero.przedstaw_sie()
+Zadanie 1
+Stwórz klasę User. Obiekt niech ma pola: name, surname, isActive oraz metodę print(), która wypisze wszystkie te pola w konsoli. Dodatkowo stwórz metodę setActive(active), która przestawi właściwość isActive na przekazaną wartość, która może być true/false.
+
+Zadanie 2
+Stwórz klasę book, który będzie miała:
+
+Pola:
+users, która będzie tablicą użytkowników (na początku pusta)
+Metody:
+add_user(user),
+która doda to tablicy users nowy obiekt klasy User.
+print_users(),
+która po odpaleniu wypisze w konsoli tekst: Wszyscy użytkownicy w książce a następnie w pętli wypisze wszystkich użytkowników
+print_active_users(),
+która po odpaleniu wypisze w konsoli tekst: Aktywni użytkownicy w książce a następnie w pętli wypisze wszystkich aktywnych użytkowników
+find_by_name(name),
+która zwróci pierwszego użytkownika, który ma szukane imię.
+get_count(),
+która wypisze ile jest użytkowników w tabeli
+
+Zadanie 3
+Stwórz klasę Osoba z następującymi metodami:
+        .__init__ - obowiązkowa metoda tworząca nowy obiekt tej klasy
+        .imie - wyświetla na ekranie imie tej osoby
+        .nazwisko - j.w. nazwisko
+        .__str__ - metoda "to_string" wyświetla imię i nazwisko
+
+Zadanie 4
+Zaimplementuj drzewo genealogiczne po męskiej linii z możliwością znalezienie dziadka dla podanego wnuka.
+"""
+# Zadanie 1
+
+class User:
+    def __init__(self, name, surname, isActive):
+        self.name = name
+        self.surname = surname
+        self.isActive = isActive
+
+    def print(self):
+        print("Imię:", self.name)
+        print("Nazwisko:", self.surname)
+        print("Aktywny:", self.isActive)
+
+    def setActive(self, active):
+        self.isActive = active
+
+
+user = User("Jan", "Kowalski", True)
+user.print()
+
+user.setActive(False)
+user.print()
+
+# Zadanie 2
+
+class User:
+    def __init__(self, name, surname, isActive):
+        self.name = name
+        self.surname = surname
+        self.isActive = isActive
+
+    def print(self):
+        print(self.name, self.surname, "aktywny:", self.isActive)
+
+    def setActive(self, active):
+        self.isActive = active
+
+
+class Book:
+    def __init__(self):
+        self.users = []
+
+    def add_user(self, user):
+        self.users.append(user)
+
+    def print_users(self):
+        print("Wszyscy użytkownicy w książce")
+        for user in self.users:
+            user.print()
+
+    def print_active_users(self):
+        print("Aktywni użytkownicy w książce")
+        for user in self.users:
+            if user.isActive:
+                user.print()
+
+    def find_by_name(self, name):
+        for user in self.users:
+            if user.name == name:
+                return user
+        return None
+
+    def get_count(self):
+        print("Liczba użytkowników:", len(self.users))
+
+
+book = Book()
+
+book.add_user(User("Jan", "Kowalski", True))
+book.add_user(User("Anna", "Nowak", False))
+book.add_user(User("Piotr", "Zieliński", True))
+
+book.print_users()
+book.print_active_users()
+book.get_count()
+
+znaleziony = book.find_by_name("Anna")
+
+if znaleziony != None:
+    print("Znaleziono użytkownika:")
+    znaleziony.print()
+else:
+    print("Nie znaleziono użytkownika")
+
+# Zadanie 3
+
+class Osoba:
+    def __init__(self, imie, nazwisko):
+        self._imie = imie
+        self._nazwisko = nazwisko
+
+    def imie(self):
+        print(self._imie)
+
+    def nazwisko(self):
+        print(self._nazwisko)
+
+    def __str__(self):
+        return self._imie + " " + self._nazwisko
+
+
+osoba = Osoba("Adam", "Mickiewicz")
+
+osoba.imie()
+osoba.nazwisko()
+
+print(osoba)
+
+# Zadanie 4
+
+class Osoba:
+    def __init__(self, imie, ojciec=None):
+        self.imie = imie
+        self.ojciec = ojciec
+
+    def znajdz_dziadka(self):
+        if self.ojciec != None and self.ojciec.ojciec != None:
+            return self.ojciec.ojciec
+        return None
+
+    def __str__(self):
+        return self.imie
+
+
+dziadek = Osoba("Kazimierz")
+ojciec = Osoba("Andrzej", dziadek)
+wnuk = Osoba("Michał", ojciec)
+
+wynik = wnuk.znajdz_dziadka()
+
+if wynik != None:
+    print("Dziadek osoby", wnuk, "to", wynik)
+else:
+    print("Nie znaleziono dziadka")
+
+class Kontakt:
+    def __init__(self, imie, telefon, email):
+        self.imie = imie
+        self.telefon = telefon
+        self.email = email
+
+    def print(self):
+        print(self.imie, self.telefon, self.email)
+
+
+kontakty = {}
+
+while True:
+    print("1. Dodaj kontakt")
+    print("2. Wyświetl wszystkie")
+    print("3. Znajdź kontakt")
+    print("4. Usuń kontakt")
+    print("5. Koniec")
+
+    wybor = input("Wybierz: ")
+
+    if wybor == "1":
+        imie = input("Imię: ")
+        telefon = input("Telefon: ")
+        email = input("Email: ")
+        kontakty[imie] = Kontakt(imie, telefon, email)
+
+    elif wybor == "2":
+        for k in kontakty:
+            kontakty[k].print()
+
+    elif wybor == "3":
+        imie = input("Podaj imię: ")
+        if imie in kontakty:
+            kontakty[imie].print()
+        else:
+            print("Nie znaleziono")
+
+    elif wybor == "4":
+        imie = input("Podaj imię: ")
+        if imie in kontakty:
+            del kontakty[imie]
+            print("Usunięto")
+        else:
+            print("Nie znaleziono")
+
+    elif wybor == "5":
+        break
+
+class Produkt:
+    def __init__(self, nazwa, cena, ilosc):
+        self.nazwa = nazwa
+        self.cena = cena
+        self.ilosc = ilosc
+
+    def print(self):
+        print(self.nazwa, "cena:", self.cena, "ilość:", self.ilosc)
+
+
+magazyn = {}
+
+
+def dodaj_produkt():
+    nazwa = input("Nazwa: ")
+    cena = float(input("Cena: "))
+    ilosc = int(input("Ilość: "))
+    magazyn[nazwa] = Produkt(nazwa, cena, ilosc)
+
+
+def wyswietl_magazyn():
+    for nazwa in magazyn:
+        magazyn[nazwa].print()
+
+
+def znajdz_produkt(nazwa):
+    if nazwa in magazyn:
+        return magazyn[nazwa]
+    return None
+
+
+def policz_wartosc_magazynu():
+    suma = 0
+    for nazwa in magazyn:
+        produkt = magazyn[nazwa]
+        suma += produkt.cena * produkt.ilosc
+    return suma
+
+
+dodaj_produkt()
+dodaj_produkt()
+
+wyswietl_magazyn()
+
+nazwa = input("Jakiego produktu szukasz? ")
+produkt = znajdz_produkt(nazwa)
+
+if produkt != None:
+    produkt.print()
+else:
+    print("Nie znaleziono")
+
+print("Wartość magazynu:", policz_wartosc_magazynu())
+
+class Uczen:
+    def __init__(self, imie):
+        self.imie = imie
+        self.oceny = {}
+
+    def dodaj_ocene(self, przedmiot, ocena):
+        if przedmiot not in self.oceny:
+            self.oceny[przedmiot] = []
+
+        self.oceny[przedmiot].append(ocena)
+
+    def wyswietl_oceny(self):
+        print("Uczeń:", self.imie)
+        for przedmiot in self.oceny:
+            print(przedmiot, self.oceny[przedmiot])
+
+    def srednia_z_przedmiotu(self, przedmiot):
+        if przedmiot in self.oceny:
+            lista = self.oceny[przedmiot]
+            return sum(lista) / len(lista)
+        return 0
+
+
+uczen = Uczen("Jan")
+
+uczen.dodaj_ocene("matematyka", 5)
+uczen.dodaj_ocene("matematyka", 4)
+uczen.dodaj_ocene("polski", 3)
+
+uczen.wyswietl_oceny()
+
+print("Średnia z matematyki:", uczen.srednia_z_przedmiotu("matematyka"))
+
+class Ksiazka:
+    def __init__(self, tytul, autor, czy_wypozyczona):
+        self.tytul = tytul
+        self.autor = autor
+        self.czy_wypozyczona = czy_wypozyczona
+
+    def print(self):
+        print(self.tytul, self.autor, "wypożyczona:", self.czy_wypozyczona)
+
+
+class Biblioteka:
+    def __init__(self):
+        self.ksiazki = {}
+
+    def dodaj_ksiazke(self, ksiazka):
+        self.ksiazki[ksiazka.tytul] = ksiazka
+
+    def wypisz_ksiazki(self):
+        for tytul in self.ksiazki:
+            self.ksiazki[tytul].print()
+
+    def wypozycz_ksiazke(self, tytul):
+        if tytul in self.ksiazki:
+            self.ksiazki[tytul].czy_wypozyczona = True
+
+    def zwroc_ksiazke(self, tytul):
+        if tytul in self.ksiazki:
+            self.ksiazki[tytul].czy_wypozyczona = False
+
+    def znajdz_ksiazke(self, tytul):
+        if tytul in self.ksiazki:
+            return self.ksiazki[tytul]
+        return None
+
+
+b = Biblioteka()
+
+b.dodaj_ksiazke(Ksiazka("Lalka", "Bolesław Prus", False))
+b.dodaj_ksiazke(Ksiazka("Pan Tadeusz", "Adam Mickiewicz", False))
+
+b.wypisz_ksiazki()
+
+b.wypozycz_ksiazke("Lalka")
+b.wypisz_ksiazki()
+
+class Konto:
+    def __init__(self, numer, wlasciciel, saldo):
+        self.numer = numer
+        self.wlasciciel = wlasciciel
+        self.saldo = saldo
+
+    def wplata(self, kwota):
+        self.saldo += kwota
+
+    def wyplata(self, kwota):
+        if kwota <= self.saldo:
+            self.saldo -= kwota
+        else:
+            print("Brak środków")
+
+    def print(self):
+        print(self.numer, self.wlasciciel, "saldo:", self.saldo)
+
+
+konta = {}
+
+while True:
+    print("1. Dodaj konto")
+    print("2. Wpłać")
+    print("3. Wypłać")
+    print("4. Wyświetl konto")
+    print("5. Wyświetl wszystkie")
+    print("6. Koniec")
+
+    wybor = input("Wybierz: ")
+
+    if wybor == "1":
+        numer = input("Numer: ")
+        wlasciciel = input("Właściciel: ")
+        saldo = float(input("Saldo: "))
+        konta[numer] = Konto(numer, wlasciciel, saldo)
+
+    elif wybor == "2":
+        numer = input("Numer konta: ")
+        if numer in konta:
+            kwota = float(input("Kwota: "))
+            konta[numer].wplata(kwota)
+
+    elif wybor == "3":
+        numer = input("Numer konta: ")
+        if numer in konta:
+            kwota = float(input("Kwota: "))
+            konta[numer].wyplata(kwota)
+
+    elif wybor == "4":
+        numer = input("Numer konta: ")
+        if numer in konta:
+            konta[numer].print()
+
+    elif wybor == "5":
+        for numer in konta:
+            konta[numer].print()
+
+    elif wybor == "6":
+        break
+
+class Student:
+    def __init__(self, imie, nazwisko):
+        self.imie = imie
+        self.nazwisko = nazwisko
+        self.oceny = []
+
+    def dodaj_ocene(self, ocena):
+        self.oceny.append(ocena)
+
+    def srednia(self):
+        if len(self.oceny) == 0:
+            return 0
+        return sum(self.oceny) / len(self.oceny)
+
+    def print(self):
+        print(self.imie, self.nazwisko, "oceny:", self.oceny)
+
+
+studenci = {}
+
+while True:
+    print("1. Dodaj studenta")
+    print("2. Dodaj ocenę")
+    print("3. Wyświetl studenta")
+    print("4. Wyświetl wszystkich")
+    print("5. Średnia studenta")
+    print("6. Koniec")
+
+    wybor = input("Wybierz: ")
+
+    if wybor == "1":
+        indeks = input("Numer indeksu: ")
+        imie = input("Imię: ")
+        nazwisko = input("Nazwisko: ")
+        studenci[indeks] = Student(imie, nazwisko)
+
+    elif wybor == "2":
+        indeks = input("Numer indeksu: ")
+        if indeks in studenci:
+            ocena = float(input("Ocena: "))
+            studenci[indeks].dodaj_ocene(ocena)
+
+    elif wybor == "3":
+        indeks = input("Numer indeksu: ")
+        if indeks in studenci:
+            studenci[indeks].print()
+
+    elif wybor == "4":
+        for indeks in studenci:
+            print("Indeks:", indeks)
+            studenci[indeks].print()
+
+    elif wybor == "5":
+        indeks = input("Numer indeksu: ")
+        if indeks in studenci:
+            print("Średnia:", studenci[indeks].srednia())
+
+    elif wybor == "6":
+        break
+
